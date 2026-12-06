@@ -3,6 +3,14 @@
 </p>
 
 <p align="center">
+  <a href="https://ademragam.github.io/img2ascii/"><strong>Try it online</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#tests">Tests</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <img src="assets/banner-light.svg" alt="img2ascii turns a photo of the Moon into ASCII art" width="100%">
