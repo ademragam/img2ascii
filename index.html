@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>img2ascii · Convert images to ASCII art and pixel sprites online</title>
+  <meta name="description" content="Free, open-source image to ASCII art converter. Turn PNG, JPEG and WebP images into ASCII text or pixel-art sprites right in your browser. No upload, no sign-up.">
+  <link rel="canonical" href="https://ademragam.github.io/img2ascii/">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#110c1b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="img2ascii">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="img2ascii · Images to ASCII art and pixel sprites">
+  <meta property="og:description" content="Convert images to ASCII art or pixel sprites in your browser. Nothing is uploaded. Free and open source.">
+  <meta property="og:url" content="https://ademragam.github.io/img2ascii/">
+  <meta property="og:image" content="https://ademragam.github.io/img2ascii/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The img2ascii wordmark next to a ring drawn in ASCII characters">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "img2ascii",
+    "url": "https://ademragam.github.io/img2ascii/",
+    "description": "Converts PNG, JPEG and WebP images to ASCII art or pixel-art sprites, entirely in the browser.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/ademragam/img2ascii",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main">
+    <a class="brand" href="./" aria-label="img2ascii home"><span aria-hidden="true">▚</span> img2ascii</a>
+    <div class="topbar-links">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="github" href="https://github.com/ademragam/img2ascii">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <p class="chip"><span>open source</span> runs 100% in your browser</p>
+      <h1>Turn any image into <mark>ASCII art</mark><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lede">Drop in a PNG, JPEG or WebP and get ASCII text or a pixel-art sprite. Nothing is uploaded, nothing to install.</p>
+    </header>
+
+    <section class="workbench" aria-label="Image converter">
+      <div class="toolbar">
+        <div class="files">
+          <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+          <label for="image">Open image</label>
+          <button type="button" class="quiet" id="demo">Load sample</button>
+        </div>
+        <label class="format" for="mode">Output
+          <select id="mode">
+            <option value="ascii">ASCII text</option>
+            <option value="sprite">Pixel sprite</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="comparison">
+        <section class="pane source" aria-labelledby="source-title">
+          <div class="pane-head"><h2 id="source-title">Original</h2><span id="source-size"></span></div>
+          <div class="stage">
+            <canvas id="original" role="img" aria-label="Original image" hidden></canvas>
+          </div>
+        </section>
+        <section class="pane output" aria-labelledby="output-title">
+          <div class="pane-head"><h2 id="output-title">Preview</h2><span id="output-size"></span></div>
+          <div class="stage" id="output-stage">
+            <pre id="ascii" aria-hidden="true" hidden></pre>
+            <canvas id="sprite" role="img" aria-label="Pixel sprite preview" hidden></canvas>
+          </div>
+        </section>
+      </div>
+
+      <div class="controls">
+        <div class="adjustments">
+          <label for="width">Width <output id="width-value" for="width">88</output>
+            <input id="width" type="range" min="16" max="160" value="88">
+          </label>
+          <div id="ascii-controls">
+            <label for="contrast">Contrast <output id="contrast-value" for="contrast">1.25</output>
+              <input id="contrast" type="range" min="0.5" max="2.5" value="1.25" step="0.05">
+            </label>
+            <label class="check"><input type="checkbox" id="invert"> Invert</label>
+            <label class="check"><input type="checkbox" id="dither"> Dither</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy" class="quiet" disabled>Copy</button>
+          <button type="button" id="download" disabled>Download .txt</button>
+          <button type="button" id="palette" class="quiet" disabled hidden>Download JSON</button>
+        </div>
+      </div>
+      <p id="status" role="status">Loading sample image …</p>
+    </section>
+
+    <section class="steps" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How to convert an image to ASCII art</h2>
+      <ol>
+        <li><span>01</span><h3>Open an image</h3><p>Pick a PNG, JPEG or WebP file up to 20 MB. Your browser decodes it locally.</p></li>
+        <li><span>02</span><h3>Tune the output</h3><p>Set the width in characters, raise the contrast, invert for light backgrounds or add dithering for smoother shading.</p></li>
+        <li><span>03</span><h3>Copy or download</h3><p>Copy the text straight into a README, a terminal or a chat, or save it as a <code>.txt</code> file.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <details open>
+        <summary>Are my images uploaded anywhere?</summary>
+        <p>No. img2ascii runs entirely in your browser. Images never leave your device, and the page uses no cookies or analytics.</p>
+      </details>
+      <details>
+        <summary>What is the pixel sprite mode?</summary>
+        <p>It shrinks the image to at most 64 × 64 pixels and reduces it to 16 colors. Download it as a crisp, upscaled PNG, or as JSON with the palette and the pixel grid for your own games and tools.</p>
+      </details>
+      <details>
+        <summary>Which characters does the ASCII output use?</summary>
+        <p>Only printable ASCII, ordered from light to dark: <code>&nbsp;.,:;irsXA253hMHGS#9B&amp;@</code>. The default is tuned for light text on a dark background; tick “Invert” for dark text on white.</p>
+      </details>
+      <details>
+        <summary>Can I use the results commercially?</summary>
+        <p>The output belongs to whoever owns the source image. img2ascii itself is MIT-licensed, so you can also use and modify the code.</p>
+      </details>
+      <details>
+        <summary>How can I contribute?</summary>
+        <p>Issues and pull requests are welcome on <a href="https://github.com/ademragam/img2ascii">GitHub</a>. The project is plain HTML, CSS and JavaScript with no build step.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p>A non-commercial hobby project by Adem Ragam · <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+      <p>Sample image: Moon mosaic by <a href="https://svs.gsfc.nasa.gov/5001/">NASA’s Scientific Visualization Studio</a></p>
+      <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="https://github.com/ademragam/img2ascii/blob/main/LICENSE">MIT License</a></nav>
+    </footer>
+    <noscript>Enable JavaScript to convert images.</noscript>
+  </main>
+</body>
+</html>
