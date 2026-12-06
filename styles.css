@@ -122,6 +122,10 @@ h1 em { font-style: normal; color: var(--accent); }
   gap: 14px; padding: 14px 18px;
 }
 .files, .format, .actions, .adjustments { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.window-dots { display: inline-flex; gap: 8px; margin-right: 8px; }
+.window-dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .12); }
+.window-dots i:nth-child(2) { background: #febc2e; }
+.window-dots i:nth-child(3) { background: #28c840; }
 .format { font-weight: 600; font-size: .85rem; color: var(--muted); }
 .files input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 .files > label, button, select {
@@ -246,6 +250,7 @@ footer {
   .toolbar { padding: 12px; }
   .files { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .files > label, .files button { justify-content: center; }
+  .window-dots { grid-column: 1 / -1; margin: 0 0 2px; }
   .format { width: 100%; justify-content: space-between; }
   .format select { flex: 1; }
   .comparison { grid-template-columns: minmax(0, 1fr); }
