@@ -63,15 +63,16 @@
     <header class="intro">
       <p class="kicker">Free &amp; open source · Runs in your browser</p>
       <h1>Turn any image into <em>ASCII&nbsp;art.</em></h1>
-      <p class="lede">Drop in a PNG, JPEG or WebP and get ASCII text or a pixel-art sprite. Nothing is uploaded, nothing to install.</p>
+      <p class="lede">Drop in any image and get ASCII text, colored ASCII, Braille art or a pixel-art sprite. Nothing is uploaded, nothing to install.</p>
     </header>
 
-    <section class="workbench" aria-label="Image converter">
+    <section class="workbench" id="workbench" aria-label="Image converter">
       <div class="toolbar">
         <div class="files">
-          <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+          <input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
           <label for="image">Open image</label>
           <button type="button" class="quiet" id="demo">Load sample</button>
+          <span class="hint">or drop / paste an image</span>
         </div>
         <label class="format" for="mode">Output
           <select id="mode">
@@ -96,35 +97,60 @@
           </div>
         </section>
       </div>
+      <div class="drop-overlay" aria-hidden="true"><p>Drop image to convert</p></div>
 
       <div class="controls">
         <div class="adjustments">
-          <label for="width">Width <output id="width-value" for="width">88</output>
-            <input id="width" type="range" min="16" max="160" value="88">
+          <label class="field" for="width">Width <output id="width-value" for="width">88</output>
+            <input id="width" type="range" min="16" max="200" value="88">
           </label>
-          <div id="ascii-controls">
-            <label for="contrast">Contrast <output id="contrast-value" for="contrast">1.25</output>
+          <div id="ascii-controls" class="ascii-controls">
+            <label class="field" for="charset">Characters
+              <select id="charset">
+                <option value="standard">Standard</option>
+                <option value="detailed">Detailed</option>
+                <option value="simple">Simple</option>
+                <option value="blocks">Blocks ░▒▓█</option>
+                <option value="braille">Braille ⣿ (high detail)</option>
+                <option value="binary">Binary 01</option>
+                <option value="custom">Custom …</option>
+              </select>
+            </label>
+            <label class="field" for="custom" id="custom-field" hidden>Your characters, dark to light
+              <input id="custom" type="text" value=" .oO@" spellcheck="false" autocomplete="off">
+            </label>
+            <label class="field" for="contrast">Contrast <output id="contrast-value" for="contrast">1.25</output>
               <input id="contrast" type="range" min="0.5" max="2.5" value="1.25" step="0.05">
             </label>
-            <label class="check"><input type="checkbox" id="invert"> Invert</label>
-            <label class="check"><input type="checkbox" id="dither"> Dither</label>
+            <label class="field" for="brightness">Brightness <output id="brightness-value" for="brightness">0</output>
+              <input id="brightness" type="range" min="-0.5" max="0.5" value="0" step="0.02">
+            </label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="color"> Color</label>
+              <label class="check"><input type="checkbox" id="invert"> Invert</label>
+              <label class="check"><input type="checkbox" id="dither"> Dither</label>
+            </div>
           </div>
         </div>
         <div class="actions">
           <button type="button" id="copy" class="quiet" disabled>Copy</button>
-          <button type="button" id="download" disabled>Download .txt</button>
-          <button type="button" id="palette" class="quiet" disabled hidden>Download JSON</button>
+          <span class="actions-label">Download</span>
+          <button type="button" data-export="txt" disabled>TXT</button>
+          <button type="button" data-export="png" disabled>PNG</button>
+          <button type="button" data-export="html" disabled>HTML</button>
+          <button type="button" data-export="json" disabled hidden>JSON</button>
+          <button type="button" id="reset" class="quiet link">Reset</button>
         </div>
       </div>
-      <p id="status" role="status">Loading sample image …</p>
+      <p id="status" role="status">Loading …</p>
     </section>
 
     <section class="steps" id="how" aria-labelledby="how-title">
       <h2 id="how-title">How to convert an image to ASCII art</h2>
       <ol>
-        <li><span>01</span><h3>Open an image</h3><p>Pick a PNG, JPEG or WebP file up to 20 MB. Your browser decodes it locally.</p></li>
-        <li><span>02</span><h3>Tune the output</h3><p>Set the width in characters, raise the contrast, invert for light backgrounds or add dithering for smoother shading.</p></li>
-        <li><span>03</span><h3>Copy or download</h3><p>Copy the text straight into a README, a terminal or a chat, or save it as a <code>.txt</code> file.</p></li>
+        <li><span>01</span><h3>Open an image</h3><p>Pick, drop or paste a PNG, JPEG, WebP, GIF or AVIF file up to 20 MB. Your browser decodes it locally.</p></li>
+        <li><span>02</span><h3>Tune the output</h3><p>Choose a character set, set the width, adjust contrast and brightness, and turn on color or dithering.</p></li>
+        <li><span>03</span><h3>Copy or download</h3><p>Copy the text into a README, a terminal or a chat, or download it as TXT, PNG or HTML.</p></li>
       </ol>
     </section>
 
@@ -132,15 +158,19 @@
       <h2 id="faq-title">FAQ</h2>
       <details open>
         <summary>Are my images uploaded anywhere?</summary>
-        <p>No. img2ascii runs entirely in your browser. Images never leave your device, and the page uses no cookies or analytics.</p>
+        <p>No. img2ascii runs entirely in your browser. Images never leave your device, and the page uses no cookies or analytics. Your last image and settings are kept in your browser so a refresh doesn’t lose your work.</p>
       </details>
       <details>
         <summary>What is the pixel sprite mode?</summary>
         <p>It shrinks the image to at most 64 × 64 pixels and reduces it to 16 colors. Download it as a crisp, upscaled PNG, or as JSON with the palette and the pixel grid for your own games and tools.</p>
       </details>
       <details>
-        <summary>Which characters does the ASCII output use?</summary>
-        <p>Only printable ASCII, ordered from light to dark: <code>&nbsp;.,:;irsXA253hMHGS#9B&amp;@</code>. The default is tuned for light text on a dark background; tick “Invert” for dark text on white.</p>
+        <summary>Which characters can I use?</summary>
+        <p>Pick a set under “Characters”: Standard, Detailed (70 characters), Simple, Blocks, Braille for very fine detail, Binary, or type your own. The output is tuned for light text on a dark background; tick “Invert” for dark text on white.</p>
+      </details>
+      <details>
+        <summary>Can I export colored ASCII art?</summary>
+        <p>Yes. Tick “Color” to keep the colors of the original. Download the result as a PNG image or as an HTML page; the plain TXT export has no colors.</p>
       </details>
       <details>
         <summary>Can I use the results commercially?</summary>

@@ -24,10 +24,25 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     sync();
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-      sync();
+    const toggle = document.getElementById('theme-toggle');
+    toggle?.addEventListener('click', () => {
+      const apply = () => {
+        root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        sync();
+      };
+      const box = toggle.getBoundingClientRect();
+      root.style.setProperty('--reveal-x', `${box.left + box.width / 2}px`);
+      root.style.setProperty('--reveal-y', `${box.top + box.height / 2}px`);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !still) {
+        document.startViewTransition(apply);
+      } else {
+        // Fallback: a short colour fade where view transitions are unavailable.
+        root.classList.add('theme-fade');
+        apply();
+        setTimeout(() => root.classList.remove('theme-fade'), 350);
+      }
     });
   });
   media.addEventListener('change', sync);

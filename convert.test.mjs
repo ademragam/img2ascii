@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fitGrid, toAscii, toSprite } from './convert.mjs';
+import { RAMPS, fitGrid, toAscii, toBraille, toSprite } from './convert.mjs';
 
 const transparent = [255, 255, 255, 0];
 const red = [255, 0, 0, 255];
@@ -35,4 +35,24 @@ test('quantizes a many-color source to at most 16 used palette entries', () => {
   assert.equal(Object.keys(palette).length, 16);
   assert.deepEqual([...new Set(sprite.join(''))].sort(), Object.keys(palette).sort());
   assert.ok(Object.values(palette).every((color) => /^#[0-9a-f]{6}$/.test(color)));
+});
+
+test('uses the chosen character ramp and brightness', () => {
+  const gray = Uint8ClampedArray.from([128, 128, 128, 255]);
+  assert.equal(toAscii(gray, 1, 1, { ramp: RAMPS.binary }), '0');
+  assert.equal(toAscii(gray, 1, 1, { ramp: RAMPS.binary, brightness: 1 }), '1');
+  assert.equal(toAscii(gray, 1, 1, { ramp: RAMPS.binary, brightness: -1 }), ' ');
+  assert.equal(toAscii(gray, 1, 1, { ramp: 'x' }), toAscii(gray, 1, 1));
+});
+
+test('packs 2 x 4 pixels into one braille character', () => {
+  const white = [255, 255, 255, 255];
+  const black = [0, 0, 0, 255];
+  const full = Uint8ClampedArray.from(Array.from({ length: 8 }, () => white).flat());
+  const empty = Uint8ClampedArray.from(Array.from({ length: 8 }, () => black).flat());
+  assert.equal(toBraille(full, 2, 4, { dither: false }), '\u28ff');
+  assert.equal(toBraille(empty, 2, 4, { dither: false }), '\u2800');
+  const leftColumn = Uint8ClampedArray.from(Array.from({ length: 8 }, (_, i) => (i % 2 ? black : white)).flat());
+  assert.equal(toBraille(leftColumn, 2, 4, { dither: false }), String.fromCharCode(0x2800 | 0x01 | 0x02 | 0x04 | 0x40));
+  assert.equal(toBraille(full, 3, 5, { dither: false }).split('\n').length, 2);
 });

@@ -1,4 +1,13 @@
-const RAMP = ' .,:;irsXA253hMHGS#9B&@';
+// Character ramps, ordered from empty (dark background) to full.
+export const RAMPS = {
+  standard: ' .,:;irsXA253hMHGS#9B&@',
+  detailed: ' .\'`^",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$',
+  simple: ' .:-=+*#%@',
+  blocks: ' ░▒▓█',
+  binary: ' 01',
+};
+const RAMP = RAMPS.standard;
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const SPRITE_KEYS = 'abcdefghijklmnop';
 const LINEAR = Array.from({ length: 256 }, (_, value) => {
   const channel = value / 255;
@@ -10,21 +19,58 @@ export function fitGrid(width, height, maxWidth, maxHeight, cellAspect = 1) {
   return [Math.max(1, Math.round(width * ratio)), Math.max(1, Math.round(height * ratio / cellAspect))];
 }
 
-export function toAscii(pixels, width, height, { contrast = 1, invert = false, dither = false } = {}) {
-  // The repeating threshold breaks up flat bands without smearing fine details.
-  const thresholds = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+// Perceived lightness of one RGBA pixel, 0..1, with contrast and brightness applied.
+function tone(pixels, i, contrast, brightness) {
+  const light = 0.2126 * LINEAR[pixels[i]] + 0.7152 * LINEAR[pixels[i + 1]] + 0.0722 * LINEAR[pixels[i + 2]];
+  const luma = light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055;
+  return Math.max(0, Math.min(1, (luma - 0.5) * contrast + 0.5 + brightness));
+}
+
+export function toAscii(pixels, width, height, {
+  contrast = 1, brightness = 0, invert = false, dither = false, ramp = RAMP,
+} = {}) {
+  const chars = [...(ramp.length > 1 ? ramp : RAMP)];
   const output = [];
   for (let y = 0; y < height; y++) {
     let line = '';
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
       const alpha = pixels[i + 3] / 255;
-      const light = 0.2126 * LINEAR[pixels[i]] + 0.7152 * LINEAR[pixels[i + 1]] + 0.0722 * LINEAR[pixels[i + 2]];
-      const luma = light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055;
-      const adjusted = Math.max(0, Math.min(1, (luma - 0.5) * contrast + 0.5));
-      const level = (invert ? 1 - adjusted : adjusted) * alpha * (RAMP.length - 1);
-      const grain = dither ? (thresholds[(y % 4) * 4 + x % 4] - 7.5) / 16 * alpha : 0;
-      line += RAMP[Math.round(level + grain)];
+      const adjusted = tone(pixels, i, contrast, brightness);
+      const level = (invert ? 1 - adjusted : adjusted) * alpha * (chars.length - 1);
+      // The repeating threshold breaks up flat bands without smearing fine details.
+      const grain = dither ? (BAYER[(y % 4) * 4 + x % 4] - 7.5) / 16 * alpha : 0;
+      line += chars[Math.max(0, Math.min(chars.length - 1, Math.round(level + grain)))];
+    }
+    output.push(line);
+  }
+  return output.join('\n');
+}
+
+// Braille cells hold 2 x 4 dots, so the source grid is twice as wide and four times as tall.
+const BRAILLE_BITS = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]];
+
+export function toBraille(pixels, width, height, {
+  contrast = 1, brightness = 0, invert = false, dither = true,
+} = {}) {
+  const output = [];
+  for (let top = 0; top < height; top += 4) {
+    let line = '';
+    for (let left = 0; left < width; left += 2) {
+      let bits = 0;
+      for (let dy = 0; dy < 4; dy++) {
+        for (let dx = 0; dx < 2; dx++) {
+          const x = left + dx;
+          const y = top + dy;
+          if (x >= width || y >= height) continue;
+          const i = (y * width + x) * 4;
+          const alpha = pixels[i + 3] / 255;
+          const value = (invert ? 1 - tone(pixels, i, contrast, brightness) : tone(pixels, i, contrast, brightness)) * alpha;
+          const threshold = dither ? (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16 : 0.5;
+          if (value > threshold) bits |= BRAILLE_BITS[dy][dx];
+        }
+      }
+      line += String.fromCharCode(0x2800 + bits);
     }
     output.push(line);
   }
