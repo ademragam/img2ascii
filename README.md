@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="img2ascii turns a photo of the Moon into ASCII art" width="100%">
+  </picture>
+</p>
+
 # img2ascii
 
 Turn images into ASCII art or pixel-art sprites, right in your browser.
@@ -5,16 +12,19 @@ Nothing is uploaded, nothing to install.
 
 **Try it:** https://ademragam.github.io/img2ascii/
 
-![img2ascii preview](assets/og.png)
-
 ## Features
 
-- **ASCII text** from PNG, JPEG and WebP. The aspect ratio is corrected for
-  monospace fonts, and you can adjust width, contrast, invert and dithering.
-  Copy the result or download it as `ascii.txt`.
-- **Pixel sprites** of up to 64 × 64 pixels with a palette of at most 16
-  colors. Transparent pixels stay transparent. Download a crisp, upscaled
-  `sprite.png` or `sprite.json` with the palette and the pixel grid.
+- **Six character sets:** Standard, Detailed (70 characters), Simple, Blocks
+  `░▒▓█`, Braille `⣿` for very fine detail, Binary, or your own characters.
+- **Color mode** keeps the colors of the original image.
+- **Fine-tuning:** width, contrast, brightness, invert and dithering.
+- **Export** as TXT, PNG image or standalone HTML page, or copy to the clipboard.
+- **Pixel sprites** of up to 64 × 64 pixels with at most 16 colors, as a crisp
+  upscaled PNG or as JSON with palette and pixel grid.
+- **Open images your way:** file picker, drag and drop, or paste with ⌘/Ctrl + V.
+  PNG, JPEG, WebP, GIF and AVIF are supported.
+- **Nothing gets lost:** your last image and settings survive a refresh.
+- **Light and dark mode** that follows your system, with a manual switch.
 - **Private by design.** Everything runs locally in the browser. No cookies,
   no analytics, no external requests.
 
