@@ -1,0 +1,10 @@
+{
+  "name": "img2ascii",
+  "short_name": "img2ascii",
+  "description": "Convert images to ASCII art and pixel sprites, right in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ec",
+  "theme_color": "#f6f2ec",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
