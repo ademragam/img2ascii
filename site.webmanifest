@@ -4,7 +4,7 @@
   "description": "Convert images to ASCII art and pixel sprites, right in your browser.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0c0913",
-  "theme_color": "#110c1b",
+  "background_color": "#f6f2ec",
+  "theme_color": "#f6f2ec",
   "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
