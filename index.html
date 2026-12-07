@@ -44,7 +44,7 @@
 </head>
 <body>
   <nav class="topbar" aria-label="Main">
-    <a class="brand" href="./">img2ascii</a>
+    <a class="brand" href="./"><img src="favicon.svg" width="32" height="32" alt="">img2ascii</a>
     <div class="topbar-links">
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
@@ -61,23 +61,21 @@
 
   <main>
     <header class="intro">
-      <p class="kicker">Free &amp; open source · Runs in your browser</p>
-      <h1>Turn any image into <em>ASCII&nbsp;art.</em></h1>
-      <p class="lede">Drop in any image and get ASCII text, colored ASCII, Braille art or a pixel-art sprite. Nothing is uploaded, nothing to install.</p>
+      <h1>Image to ASCII</h1>
+      <p class="lede">Convert an image to text art, Braille or a pixel sprite. Your images stay on your device.</p>
     </header>
 
     <section class="workbench" id="workbench" aria-label="Image converter">
       <div class="toolbar">
         <div class="files">
-          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <input id="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
-          <label for="image">Open image</label>
-          <button type="button" class="quiet" id="demo">Load sample</button>
-          <span class="hint">or drop / paste an image</span>
+          <label for="image">Choose image</label>
+          <button type="button" class="quiet" id="demo">Try the sample</button>
+          <span class="hint">Drop or paste an image</span>
         </div>
-        <label class="format" for="mode">Output
+        <label class="format" for="mode">Convert to
           <select id="mode">
-            <option value="ascii">ASCII text</option>
+            <option value="ascii">ASCII / Braille</option>
             <option value="sprite">Pixel sprite</option>
           </select>
         </label>
@@ -85,13 +83,13 @@
 
       <div class="comparison">
         <section class="pane source" aria-labelledby="source-title">
-          <div class="pane-head"><h2 id="source-title">Original</h2><span id="source-size"></span></div>
+          <div class="pane-head"><h2 id="source-title">Original image</h2><span id="source-size"></span></div>
           <div class="stage">
             <canvas id="original" role="img" aria-label="Original image" hidden></canvas>
           </div>
         </section>
         <section class="pane output" aria-labelledby="output-title">
-          <div class="pane-head"><h2 id="output-title">Preview</h2><span id="output-size"></span></div>
+          <div class="pane-head"><h2 id="output-title">Result</h2><span id="output-size"></span></div>
           <div class="stage" id="output-stage">
             <pre id="ascii" aria-hidden="true" hidden></pre>
             <canvas id="sprite" role="img" aria-label="Pixel sprite preview" hidden></canvas>
@@ -106,7 +104,7 @@
             <input id="width" type="range" min="16" max="200" value="88">
           </label>
           <div id="ascii-controls" class="ascii-controls">
-            <label class="field" for="charset">Characters
+            <label class="field" for="charset">Character set
               <select id="charset">
                 <option value="standard">Standard</option>
                 <option value="detailed">Detailed</option>
@@ -134,13 +132,13 @@
           </div>
         </div>
         <div class="actions">
-          <button type="button" id="copy" class="quiet" disabled>Copy</button>
+          <button type="button" id="copy" class="quiet" disabled>Copy text</button>
           <span class="actions-label">Download</span>
           <button type="button" data-export="txt" disabled>TXT</button>
           <button type="button" data-export="png" disabled>PNG</button>
           <button type="button" data-export="html" disabled>HTML</button>
           <button type="button" data-export="json" disabled hidden>JSON</button>
-          <button type="button" id="reset" class="quiet link">Reset</button>
+          <button type="button" id="reset" class="quiet link">Reset adjustments</button>
         </div>
       </div>
       <p id="status" role="status">Loading …</p>
@@ -149,7 +147,7 @@
     <section class="steps" id="how" aria-labelledby="how-title">
       <h2 id="how-title">How to convert an image to ASCII art</h2>
       <ol>
-        <li><span>01</span><h3>Open an image</h3><p>Pick, drop or paste a PNG, JPEG, WebP, GIF or AVIF file up to 20 MB. Your browser decodes it locally.</p></li>
+        <li><span>01</span><h3>Choose an image</h3><p>Pick, drop or paste a PNG, JPEG, WebP, GIF or AVIF file up to 20 MB. Your browser decodes it locally.</p></li>
         <li><span>02</span><h3>Tune the output</h3><p>Choose a character set, set the width, adjust contrast and brightness, and turn on color or dithering.</p></li>
         <li><span>03</span><h3>Copy or download</h3><p>Copy the text into a README, a terminal or a chat, or download it as TXT, PNG or HTML.</p></li>
       </ol>
@@ -167,7 +165,7 @@
       </details>
       <details>
         <summary>Which characters can I use?</summary>
-        <p>Pick a set under “Characters”: Standard, Detailed (70 characters), Simple, Blocks, Braille for very fine detail, Binary, or type your own. The output is tuned for light text on a dark background; tick “Invert” for dark text on white.</p>
+        <p>Under “Character set” you can choose Standard, Detailed, Simple, Blocks, Braille, Binary or your own characters. Turn on “Invert” to reverse which parts of the image use dense and sparse characters.</p>
       </details>
       <details>
         <summary>Can I export colored ASCII art?</summary>
