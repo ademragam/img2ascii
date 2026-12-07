@@ -75,7 +75,7 @@ input { accent-color: var(--accent); }
   border-bottom: 1px solid var(--line);
   font-size: .9rem;
 }
-.brand { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 700; letter-spacing: -.03em; }
+.brand { color: var(--ink); text-decoration: none; font-size: 1.05rem; font-weight: 600; }
 .topbar-links { display: flex; align-items: center; gap: 24px; }
 .topbar-links a { color: var(--muted); text-decoration: none; }
 .topbar-links a:hover { color: var(--ink); }
