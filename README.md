@@ -19,10 +19,36 @@
 
 # img2ascii
 
-Turn images into ASCII art or pixel-art sprites, right in your browser.
-Nothing is uploaded, nothing to install.
+Turn images into ASCII art, Braille or pixel sprites in your browser.
+Your images stay on your device.
 
 [Try img2ascii in your browser](https://ademragam.github.io/img2ascii/)
+
+<details>
+<summary>See the Moon as plain ASCII</summary>
+
+```text
+             :irrssXs;,
+         rA22255552533352Xi
+      ;A22555hMMMHM3555hMMh5X:
+    .rA5AssXA2hhM3AXXXAMGHMh5si,
+   ,iX2srrsXA2hhM5XXAXsX222MMArr;
+  .;issXXXXA225MH32255srsrirA555X;
+  :isXsX22253h3552XAMM2ssssXXXrirs,
+ :;rXXXX3MHGHM52MGS#SGSM323HM5XrX2r
+ ::;is255MHMh525hhS#SGGSGHMHMMh5AAs.
+.;;;irA55533hMMGGGS#SS##SSSH33M352s.
+ ss;;iissA552hM3hHGS#SGGGGSSGHGGH3s
+ :XsiirrssA253522MSSSGS#SGGGGGHGH5:
+  iA2AX235A23h52A5H#SSGGSGSGHHHhA;
+   ;A533hAsX53hHHGGSSSSSGSGGHH3A:
+    ,X3hMMh3hMMGGGGGGSGSGHHHh5s.
+      ,s2533hMHGHGGS#SGGHHh3A:
+         ;sA2225hhHHHHMh5Xi
+             .:irrsri:.
+```
+
+</details>
 
 ## Features
 
