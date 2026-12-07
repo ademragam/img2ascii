@@ -81,22 +81,34 @@
         </label>
       </div>
 
-      <div class="comparison">
-        <section class="pane source" aria-labelledby="source-title">
-          <div class="pane-head"><h2 id="source-title">Original image</h2><span id="source-size"></span></div>
-          <div class="stage">
-            <canvas id="original" role="img" aria-label="Original image" hidden></canvas>
+      <div class="preview-window" id="preview-window">
+        <div class="preview-bar" id="preview-bar">
+          <div class="preview-buttons" role="group" aria-label="Preview controls">
+            <button type="button" id="close-preview" aria-label="Close preview" title="Close preview"><span aria-hidden="true">×</span></button>
+            <button type="button" id="toggle-original" aria-label="Hide original image" aria-controls="source" aria-pressed="false" title="Hide original image"><span aria-hidden="true">−</span></button>
+            <button type="button" id="enlarge-preview" aria-label="Enlarge preview" aria-controls="preview-dialog" aria-pressed="false" title="Enlarge preview"><span aria-hidden="true">⤢</span></button>
           </div>
-        </section>
-        <section class="pane output" aria-labelledby="output-title">
-          <div class="pane-head"><h2 id="output-title">Result</h2><span id="output-size"></span></div>
-          <div class="stage" id="output-stage">
-            <pre id="ascii" aria-hidden="true" hidden></pre>
-            <canvas id="sprite" role="img" aria-label="Pixel sprite preview" hidden></canvas>
-          </div>
-        </section>
+          <span>Preview</span>
+        </div>
+        <button type="button" class="quiet" id="open-preview" aria-controls="comparison" hidden>Open preview</button>
+        <div class="comparison" id="comparison">
+          <section class="pane source" id="source" aria-labelledby="source-title">
+            <div class="pane-head"><h2 id="source-title">Original image</h2><span id="source-size"></span></div>
+            <div class="stage">
+              <canvas id="original" role="img" aria-label="Original image" hidden></canvas>
+            </div>
+          </section>
+          <section class="pane output" aria-labelledby="output-title">
+            <div class="pane-head"><h2 id="output-title">Result</h2><span id="output-size"></span></div>
+            <div class="stage" id="output-stage">
+              <pre id="ascii" aria-hidden="true" hidden></pre>
+              <canvas id="sprite" role="img" aria-label="Pixel sprite preview" hidden></canvas>
+            </div>
+          </section>
+        </div>
+        <div class="drop-overlay" aria-hidden="true"><p>Drop image to convert</p></div>
       </div>
-      <div class="drop-overlay" aria-hidden="true"><p>Drop image to convert</p></div>
+      <dialog class="preview-dialog" id="preview-dialog" aria-label="Enlarged result preview"></dialog>
 
       <div class="controls">
         <div class="adjustments">
