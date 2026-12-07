@@ -106,7 +106,7 @@ function clearOutput() {
 }
 
 function fitPreview() {
-  if (!result) return;
+  if (!result || !stage.clientWidth) return;
   const style = getComputedStyle(stage);
   const availableWidth = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
   const availableHeight = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
@@ -235,6 +235,7 @@ function render() {
 
 async function openImage(name, getBlob, { remember = true } = {}) {
   const request = ++loading;
+  setPreviewOpen(true);
   bitmap?.close();
   bitmap = undefined;
   original.hidden = true;
@@ -366,6 +367,57 @@ function exportResult(format) {
 
 image.addEventListener('change', () => openFile(image.files[0]));
 $('demo').addEventListener('click', loadDemo);
+
+const previewWindow = $('preview-window');
+const previewBar = $('preview-bar');
+const comparison = $('comparison');
+const source = $('source');
+const previewDialog = $('preview-dialog');
+const closePreview = $('close-preview');
+const openPreview = $('open-preview');
+const toggleOriginal = $('toggle-original');
+const enlargePreview = $('enlarge-preview');
+
+function setPreviewOpen(open) {
+  previewBar.hidden = comparison.hidden = !open;
+  openPreview.hidden = open;
+}
+
+closePreview.addEventListener('click', () => {
+  if (previewDialog.open) {
+    previewDialog.close();
+    return;
+  }
+  setPreviewOpen(false);
+  openPreview.focus();
+});
+openPreview.addEventListener('click', () => {
+  setPreviewOpen(true);
+  closePreview.focus();
+});
+toggleOriginal.addEventListener('click', () => {
+  source.hidden = !source.hidden;
+  toggleOriginal.setAttribute('aria-pressed', String(source.hidden));
+  toggleOriginal.title = source.hidden ? 'Show original image' : 'Hide original image';
+});
+enlargePreview.addEventListener('click', () => {
+  if (previewDialog.open) {
+    previewDialog.close();
+    return;
+  }
+  previewDialog.append(previewWindow);
+  previewDialog.showModal();
+  enlargePreview.setAttribute('aria-pressed', 'true');
+  enlargePreview.title = 'Restore preview';
+  enlargePreview.focus();
+});
+previewDialog.addEventListener('close', () => {
+  previewDialog.before(previewWindow);
+  enlargePreview.setAttribute('aria-pressed', 'false');
+  enlargePreview.title = 'Enlarge preview';
+  enlargePreview.focus();
+});
+
 mode.addEventListener('change', () => {
   settings.mode = mode.value;
   applySettings();

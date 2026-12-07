@@ -1,6 +1,7 @@
-<p align="center">
-  <img src="favicon.svg" alt="img2ascii logo" width="72" height="72">
-</p>
+# img2ascii
+
+Turn images into ASCII art, Braille or pixel sprites in your browser.
+Your images stay on your device.
 
 <p align="center">
   <a href="https://ademragam.github.io/img2ascii/"><strong>Try it online</strong></a> ·
@@ -16,13 +17,6 @@
     <img src="assets/banner-light.svg" alt="img2ascii turns a photo of the Moon into ASCII art" width="100%">
   </picture>
 </p>
-
-# img2ascii
-
-Turn images into ASCII art, Braille or pixel sprites in your browser.
-Your images stay on your device.
-
-[Try img2ascii in your browser](https://ademragam.github.io/img2ascii/)
 
 <details>
 <summary>See the Moon as plain ASCII</summary>
